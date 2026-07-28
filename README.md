@@ -12,6 +12,7 @@ A defensive Chrome extension that reviews observable security indicators on the 
 - Third-party script inventory
 - Severity-based findings
 - 0-100 posture score
+- JSON and Markdown report export
 - Local processing with no external backend
 
 The score is not a vulnerability verdict. It only prioritizes observable findings for manual review.
@@ -44,3 +45,4 @@ Manual Chrome validation and response security-header analysis are planned for t
 ## Security Scope
 
 This project is defensive. It does not exploit websites, bypass controls, or transmit collected browsing data.
+

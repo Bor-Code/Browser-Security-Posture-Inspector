@@ -1,5 +1,6 @@
 ﻿import "./style.css";
 import { calculatePostureScore } from "./scoring";
+import { toJsonReport, toMarkdownReport } from "./report";
 
 type Severity = "high" | "medium" | "low" | "info";
 
@@ -163,6 +164,14 @@ const summaryElement = document.querySelector<HTMLElement>("#summary");
 const scoreElement = document.querySelector<HTMLElement>("#score");
 const pageUrlElement = document.querySelector<HTMLParagraphElement>("#page-url");
 const findingsElement = document.querySelector<HTMLDivElement>("#findings");
+const reportActionsElement =
+  document.querySelector<HTMLDivElement>("#report-actions");
+const exportJsonButton =
+  document.querySelector<HTMLButtonElement>("#export-json");
+const exportMarkdownButton =
+  document.querySelector<HTMLButtonElement>("#export-markdown");
+
+let latestReport: AuditReport | null = null;
 
 function setStatus(message: string): void {
   if (statusElement) {
@@ -197,8 +206,72 @@ function renderReport(report: AuditReport): void {
     findingsElement.append(card);
   }
 
+  latestReport = report;
   summaryElement.hidden = false;
+
+  if (reportActionsElement) {
+    reportActionsElement.hidden = false;
+  }
 }
+
+function buildReportFileName(
+  report: AuditReport,
+  extension: "json" | "md"
+): string {
+  let hostname = "page";
+
+  try {
+    hostname = new URL(report.url).hostname || hostname;
+  } catch {
+    hostname = "page";
+  }
+
+  const timestamp = report.scannedAt.replace(/[:.]/g, "-");
+
+  return `security-posture-${hostname}-${timestamp}.${extension}`;
+}
+
+function downloadTextFile(
+  content: string,
+  fileName: string,
+  contentType: string
+): void {
+  const blob = new Blob([content], { type: contentType });
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+
+  anchor.href = objectUrl;
+  anchor.download = fileName;
+  anchor.click();
+
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+}
+
+exportJsonButton?.addEventListener("click", () => {
+  if (!latestReport) {
+    setStatus("Run a scan before exporting.");
+    return;
+  }
+
+  downloadTextFile(
+    toJsonReport(latestReport),
+    buildReportFileName(latestReport, "json"),
+    "application/json"
+  );
+});
+
+exportMarkdownButton?.addEventListener("click", () => {
+  if (!latestReport) {
+    setStatus("Run a scan before exporting.");
+    return;
+  }
+
+  downloadTextFile(
+    toMarkdownReport(latestReport),
+    buildReportFileName(latestReport, "md"),
+    "text/markdown"
+  );
+});
 
 scanButton?.addEventListener("click", async () => {
   scanButton.disabled = true;
@@ -236,4 +309,5 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
