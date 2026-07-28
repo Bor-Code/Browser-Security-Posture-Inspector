@@ -1,0 +1,11 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Browser Security Posture Inspector",
+  "version": "0.1.0",
+  "description": "Defensively inspects observable security indicators on the active web page.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Inspect page security posture"
+  }
+}

@@ -1,0 +1,239 @@
+﻿import "./style.css";
+import { calculatePostureScore } from "./scoring";
+
+type Severity = "high" | "medium" | "low" | "info";
+
+interface Finding {
+  severity: Severity;
+  title: string;
+  detail: string;
+  penalty: number;
+}
+
+interface AuditReport {
+  url: string;
+  title: string;
+  score: number;
+  findings: Finding[];
+  scannedAt: string;
+}
+
+function inspectPage(): AuditReport {
+  const findings: Finding[] = [];
+  const currentUrl = new URL(window.location.href);
+  const isLocalhost = ["localhost", "127.0.0.1"].includes(currentUrl.hostname);
+
+  if (currentUrl.protocol !== "https:" && !isLocalhost) {
+    findings.push({
+      severity: "high",
+      title: "Insecure page transport",
+      detail: "The page is not using HTTPS.",
+      penalty: 35
+    });
+  }
+
+  const resourceElements = Array.from(
+    document.querySelectorAll(
+      "script[src], img[src], iframe[src], link[href], audio[src], video[src], source[src]"
+    )
+  );
+
+  const insecureResources = resourceElements.filter((element) => {
+    const value = element.getAttribute("src") ?? element.getAttribute("href");
+
+    if (!value) {
+      return false;
+    }
+
+    try {
+      return currentUrl.protocol === "https:" &&
+        new URL(value, window.location.href).protocol === "http:";
+    } catch {
+      return false;
+    }
+  });
+
+  if (insecureResources.length > 0) {
+    findings.push({
+      severity: "high",
+      title: "Mixed content detected",
+      detail: `${insecureResources.length} resource(s) use HTTP on an HTTPS page.`,
+      penalty: 25
+    });
+  }
+
+  const insecureForms = Array.from(document.forms).filter((form) => {
+    const action = form.getAttribute("action");
+
+    if (!action) {
+      return currentUrl.protocol === "http:" && !isLocalhost;
+    }
+
+    try {
+      return new URL(action, window.location.href).protocol === "http:";
+    } catch {
+      return false;
+    }
+  });
+
+  if (insecureForms.length > 0) {
+    findings.push({
+      severity: "high",
+      title: "Insecure form submission",
+      detail: `${insecureForms.length} form(s) may submit data over HTTP.`,
+      penalty: 25
+    });
+  }
+
+  const passwordFields = document.querySelectorAll('input[type="password"]').length;
+
+  if (passwordFields > 0 && currentUrl.protocol !== "https:" && !isLocalhost) {
+    findings.push({
+      severity: "high",
+      title: "Password field on insecure page",
+      detail: `${passwordFields} password field(s) were found without HTTPS.`,
+      penalty: 20
+    });
+  }
+
+  const unsafeFrames = Array.from(
+    document.querySelectorAll<HTMLIFrameElement>("iframe[src]")
+  ).filter((frame) => {
+    try {
+      const frameUrl = new URL(frame.src, window.location.href);
+      return frameUrl.origin !== currentUrl.origin &&
+        !frame.hasAttribute("sandbox");
+    } catch {
+      return false;
+    }
+  });
+
+  if (unsafeFrames.length > 0) {
+    findings.push({
+      severity: "medium",
+      title: "Unsandboxed cross-origin iframe",
+      detail: `${unsafeFrames.length} cross-origin iframe(s) do not declare a sandbox attribute.`,
+      penalty: 15
+    });
+  }
+
+  const thirdPartyScripts = Array.from(document.scripts).filter((script) => {
+    if (!script.src) {
+      return false;
+    }
+
+    try {
+      return new URL(script.src).origin !== currentUrl.origin;
+    } catch {
+      return false;
+    }
+  });
+
+  if (thirdPartyScripts.length > 0) {
+    findings.push({
+      severity: "info",
+      title: "Third-party scripts observed",
+      detail: `${thirdPartyScripts.length} script(s) are loaded from other origins.`,
+      penalty: 0
+    });
+  }
+
+  if (findings.length === 0) {
+    findings.push({
+      severity: "info",
+      title: "No observable DOM findings",
+      detail: "The current DOM checks did not identify an issue.",
+      penalty: 0
+    });
+  }
+
+
+  return {
+    url: window.location.href,
+    title: document.title,
+    score: calculatePostureScore(findings),
+    findings,
+    scannedAt: new Date().toISOString()
+  };
+}
+
+const scanButton = document.querySelector<HTMLButtonElement>("#scan-button");
+const statusElement = document.querySelector<HTMLParagraphElement>("#status");
+const summaryElement = document.querySelector<HTMLElement>("#summary");
+const scoreElement = document.querySelector<HTMLElement>("#score");
+const pageUrlElement = document.querySelector<HTMLParagraphElement>("#page-url");
+const findingsElement = document.querySelector<HTMLDivElement>("#findings");
+
+function setStatus(message: string): void {
+  if (statusElement) {
+    statusElement.textContent = message;
+  }
+}
+
+function renderReport(report: AuditReport): void {
+  if (!summaryElement || !scoreElement || !pageUrlElement || !findingsElement) {
+    return;
+  }
+
+  scoreElement.textContent = String(report.score);
+  pageUrlElement.textContent = report.url;
+  findingsElement.replaceChildren();
+
+  for (const finding of report.findings) {
+    const card = document.createElement("article");
+    card.className = `finding finding-${finding.severity}`;
+
+    const heading = document.createElement("h2");
+    heading.textContent = finding.title;
+
+    const severity = document.createElement("span");
+    severity.className = "severity";
+    severity.textContent = finding.severity.toUpperCase();
+
+    const detail = document.createElement("p");
+    detail.textContent = finding.detail;
+
+    card.append(severity, heading, detail);
+    findingsElement.append(card);
+  }
+
+  summaryElement.hidden = false;
+}
+
+scanButton?.addEventListener("click", async () => {
+  scanButton.disabled = true;
+  setStatus("Scanning active page...");
+
+  try {
+    const tabs = await chrome.tabs.query({
+      active: true,
+      currentWindow: true
+    });
+
+    const tabId = tabs[0]?.id;
+
+    if (tabId === undefined) {
+      throw new Error("Active tab could not be resolved.");
+    }
+
+    const results = await chrome.scripting.executeScript({
+      target: { tabId },
+      func: inspectPage
+    });
+
+    const report = results[0]?.result as AuditReport | undefined;
+
+    if (!report) {
+      throw new Error("The page did not return an audit report.");
+    }
+
+    renderReport(report);
+    setStatus(`Scan completed at ${new Date(report.scannedAt).toLocaleTimeString()}.`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    setStatus(`Scan failed: ${message}`);
+  } finally {
+    scanButton.disabled = false;
+  }
+});
+

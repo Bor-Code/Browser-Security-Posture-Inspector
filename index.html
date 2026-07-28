@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Posture Inspector</title>
+  </head>
+  <body>
+    <main>
+      <h1>Security Posture Inspector</h1>
+      <p class="subtitle">Defensive review of the active page</p>
+
+      <button id="scan-button" type="button">Scan active page</button>
+      <p id="status" role="status">Ready to scan.</p>
+
+      <section id="summary" hidden>
+        <div class="score-card">
+          <span>Posture score</span>
+          <strong id="score">0</strong>
+        </div>
+
+        <p id="page-url"></p>
+        <div id="findings"></div>
+      </section>
+
+      <p class="disclaimer">
+        This score is not a vulnerability verdict. It only prioritizes observable findings for manual review.
+      </p>
+    </main>
+
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
+</html>
