@@ -36,6 +36,7 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Architecture](docs/architecture.md)
 - [Scoring Model](docs/scoring.md)
 - [Extension Permissions](docs/permissions.md)
+- [Manual Validation Checklist](docs/manual-validation.md)
 
 ## Current Status
 
@@ -46,6 +47,7 @@ Manual Chrome validation and response security-header analysis are planned for t
 ## Security Scope
 
 This project is defensive. It does not exploit websites, bypass controls, or transmit collected browsing data.
+
 
 
 
