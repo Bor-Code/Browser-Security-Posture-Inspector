@@ -13,6 +13,8 @@
 
 - `public/manifest.json`: Manifest V3 configuration
 - `src/popup.ts`: Page inspection and popup rendering
+- `src/background.ts`: Main-frame response-header capture
+- `src/header-auditor.ts`: Defensive header analysis rules
 - `src/scoring.ts`: Reusable score calculation
 - `src/scoring.test.ts`: Scoring unit tests
 - `fixtures/`: Local defensive test pages
@@ -20,3 +22,4 @@
 ## Privacy
 
 All current analysis is performed locally. Browsing data is not sent to an external server.
+

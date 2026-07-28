@@ -1,6 +1,10 @@
 ﻿import "./style.css";
 import { calculatePostureScore } from "./scoring";
 import { toJsonReport, toMarkdownReport } from "./report";
+import {
+  auditResponseHeaders,
+  type ResponseHeader
+} from "./header-auditor";
 
 type Severity = "high" | "medium" | "low" | "info";
 
@@ -17,6 +21,12 @@ interface AuditReport {
   score: number;
   findings: Finding[];
   scannedAt: string;
+}
+
+interface StoredHeaderResponse {
+  url: string;
+  headers: ResponseHeader[];
+  capturedAt: string;
 }
 
 function inspectPage(): AuditReport {
@@ -214,6 +224,54 @@ function renderReport(report: AuditReport): void {
   }
 }
 
+function normalizePageUrl(value: string): string {
+  try {
+    const url = new URL(value);
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return value;
+  }
+}
+
+function createUnavailableHeaderFinding(): Finding {
+  return {
+    severity: "info",
+    title: "Response headers unavailable",
+    detail: "Reload the page after loading the extension, then scan again.",
+    penalty: 0
+  };
+}
+
+async function loadHeaderFindings(
+  tabId: number,
+  pageUrl: string
+): Promise<Finding[]> {
+  const storageKey = `response-headers:${tabId}`;
+  const storedValues = await chrome.storage.session.get(storageKey);
+  const storedResponse =
+    storedValues[storageKey] as StoredHeaderResponse | undefined;
+
+  if (
+    !storedResponse ||
+    !Array.isArray(storedResponse.headers)
+  ) {
+    return [createUnavailableHeaderFinding()];
+  }
+
+  if (
+    normalizePageUrl(storedResponse.url) !==
+    normalizePageUrl(pageUrl)
+  ) {
+    return [createUnavailableHeaderFinding()];
+  }
+
+  return auditResponseHeaders(
+    storedResponse.url,
+    storedResponse.headers
+  );
+}
+
 function buildReportFileName(
   report: AuditReport,
   extension: "json" | "md"
@@ -294,11 +352,42 @@ scanButton?.addEventListener("click", async () => {
       func: inspectPage
     });
 
-    const report = results[0]?.result as AuditReport | undefined;
+    const domReport =
+      results[0]?.result as AuditReport | undefined;
 
-    if (!report) {
+    if (!domReport) {
       throw new Error("The page did not return an audit report.");
     }
+
+    const headerFindings = await loadHeaderFindings(
+      tabId,
+      domReport.url
+    );
+
+    const domFindings = domReport.findings.filter(
+      (finding) =>
+        finding.title !== "No observable DOM findings"
+    );
+
+    const combinedFindings = [
+      ...domFindings,
+      ...headerFindings
+    ];
+
+    if (combinedFindings.length === 0) {
+      combinedFindings.push({
+        severity: "info",
+        title: "No observable findings",
+        detail: "The current checks did not identify an issue.",
+        penalty: 0
+      });
+    }
+
+    const report: AuditReport = {
+      ...domReport,
+      findings: combinedFindings,
+      score: calculatePostureScore(combinedFindings)
+    };
 
     renderReport(report);
     setStatus(`Scan completed at ${new Date(report.scannedAt).toLocaleTimeString()}.`);
@@ -309,5 +398,6 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
