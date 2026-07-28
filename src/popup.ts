@@ -1,5 +1,6 @@
 ﻿import "./style.css";
 import { calculatePostureScore } from "./scoring";
+import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
 import {
   auditResponseHeaders,
@@ -364,30 +365,10 @@ scanButton?.addEventListener("click", async () => {
       domReport.url
     );
 
-    const domFindings = domReport.findings.filter(
-      (finding) =>
-        finding.title !== "No observable DOM findings"
+    const report = mergeAuditFindings(
+      domReport,
+      headerFindings
     );
-
-    const combinedFindings = [
-      ...domFindings,
-      ...headerFindings
-    ];
-
-    if (combinedFindings.length === 0) {
-      combinedFindings.push({
-        severity: "info",
-        title: "No observable findings",
-        detail: "The current checks did not identify an issue.",
-        penalty: 0
-      });
-    }
-
-    const report: AuditReport = {
-      ...domReport,
-      findings: combinedFindings,
-      score: calculatePostureScore(combinedFindings)
-    };
 
     renderReport(report);
     setStatus(`Scan completed at ${new Date(report.scannedAt).toLocaleTimeString()}.`);
@@ -398,6 +379,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 
