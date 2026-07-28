@@ -1,3 +1,46 @@
 ﻿# Browser Security Posture Inspector
 
-A defensive Chrome extension that analyzes the security posture of the active web page and reports observable security findings.
+A defensive Chrome extension that reviews observable security indicators on the active web page.
+
+## Current Features
+
+- HTTPS transport review
+- Mixed-content detection
+- Insecure form submission detection
+- Password field transport review
+- Unsandboxed cross-origin iframe detection
+- Third-party script inventory
+- Severity-based findings
+- 0-100 posture score
+- Local processing with no external backend
+
+The score is not a vulnerability verdict. It only prioritizes observable findings for manual review.
+
+## Technology
+
+- TypeScript
+- Chrome Extension Manifest V3
+- Vite
+- Vitest
+
+## Development
+
+- Install dependencies: `npm install`
+- Run tests: `npm test`
+- Create build: `npm run build`
+- Run fixtures: `npm run fixtures`
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Scoring Model](docs/scoring.md)
+
+## Current Status
+
+The DOM scanner, scoring engine, popup interface, unit tests, and local fixtures are implemented.
+
+Manual Chrome validation and response security-header analysis are planned for the next phase.
+
+## Security Scope
+
+This project is defensive. It does not exploit websites, bypass controls, or transmit collected browsing data.
