@@ -1,6 +1,7 @@
 ﻿import { describe, expect, it } from "vitest";
 import {
   type AuditReport,
+  summarizeFindingsBySeverity,
   toJsonReport,
   toMarkdownReport
 } from "./report";
@@ -15,18 +16,39 @@ const report: AuditReport = {
       title: "Insecure form submission",
       detail: "A form may submit data over HTTP.",
       penalty: 25
+    },
+    {
+      severity: "medium",
+      title: "Content Security Policy missing",
+      detail: "The response does not include a CSP header.",
+      penalty: 15
     }
   ],
   scannedAt: "2026-07-28T17:00:00.000Z"
 };
 
 describe("audit report exporters", () => {
-  it("creates a versioned JSON report", () => {
+  it("summarizes findings by severity", () => {
+    expect(summarizeFindingsBySeverity(report.findings)).toEqual({
+      high: 1,
+      medium: 1,
+      low: 0,
+      info: 0
+    });
+  });
+
+  it("creates a versioned JSON report with a finding summary", () => {
     const result = JSON.parse(toJsonReport(report));
 
     expect(result.schemaVersion).toBe(1);
     expect(result.score).toBe(60);
-    expect(result.findings).toHaveLength(1);
+    expect(result.findings).toHaveLength(2);
+    expect(result.findingSummary).toEqual({
+      high: 1,
+      medium: 1,
+      low: 0,
+      info: 0
+    });
   });
 
   it("creates a readable Markdown report", () => {
@@ -34,6 +56,8 @@ describe("audit report exporters", () => {
 
     expect(result).toContain("# Browser Security Posture Report");
     expect(result).toContain("Posture score: 60/100");
+    expect(result).toContain("## Finding Summary");
+    expect(result).toContain("| HIGH | 1 |");
     expect(result).toContain("[HIGH] Insecure form submission");
   });
 

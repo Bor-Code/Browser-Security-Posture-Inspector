@@ -32,3 +32,7 @@ A higher score means fewer observable findings were detected. The score is not a
 
 The current score only uses indicators observable from the active page DOM. Response security headers will be analyzed in a later phase.
 
+
+## Report Summary
+
+Exported reports include severity counts so reviewers can quickly see how many high, medium, low, and informational findings were observed.
