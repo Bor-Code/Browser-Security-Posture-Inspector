@@ -1,22 +1,25 @@
-﻿chrome.webRequest.onHeadersReceived.addListener(
+﻿import { selectSecurityHeaders } from "./header-capture";
+
+function buildStorageKey(tabId: number): string {
+  return `response-headers:${tabId}`;
+}
+
+chrome.webRequest.onHeadersReceived.addListener(
   (details) => {
     if (details.tabId < 0) {
       return;
     }
 
-    const storageKey = `response-headers:${details.tabId}`;
-
     const response = {
       url: details.url,
-      headers: (details.responseHeaders ?? []).map((header) => ({
-        name: header.name,
-        value: header.value
-      })),
+      headers: selectSecurityHeaders(
+        details.responseHeaders ?? []
+      ),
       capturedAt: new Date().toISOString()
     };
 
     void chrome.storage.session.set({
-      [storageKey]: response
+      [buildStorageKey(details.tabId)]: response
     });
   },
   {
@@ -25,3 +28,7 @@
   },
   ["responseHeaders"]
 );
+
+chrome.tabs.onRemoved.addListener((tabId) => {
+  void chrome.storage.session.remove(buildStorageKey(tabId));
+});
