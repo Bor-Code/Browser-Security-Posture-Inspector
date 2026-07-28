@@ -14,6 +14,7 @@ const securityHeaderNames = new Set([
 ]);
 
 export const DEFAULT_HEADER_CAPTURE_MAX_AGE_MS = 5 * 60 * 1000;
+export const DEFAULT_HEADER_CAPTURE_MAX_HEADERS = 20;
 
 export interface StoredHeaderResponse {
   url: string;
@@ -21,18 +22,40 @@ export interface StoredHeaderResponse {
   capturedAt: string;
 }
 
+function normalizeHeaderName(value: string | undefined): string | undefined {
+  const normalized = value?.trim();
+
+  if (!normalized) {
+    return undefined;
+  }
+
+  return normalized;
+}
+
 export function selectSecurityHeaders(
-  headers: readonly ResponseHeader[]
+  headers: readonly ResponseHeader[],
+  maxHeaders: number = DEFAULT_HEADER_CAPTURE_MAX_HEADERS
 ): ResponseHeader[] {
-  return headers
-    .filter((header) => {
-      const name = header.name?.trim().toLowerCase();
-      return name !== undefined && securityHeaderNames.has(name);
-    })
-    .map((header) => ({
-      name: header.name?.trim(),
+  const selectedHeaders: ResponseHeader[] = [];
+
+  for (const header of headers) {
+    const name = normalizeHeaderName(header.name);
+
+    if (!name || !securityHeaderNames.has(name.toLowerCase())) {
+      continue;
+    }
+
+    selectedHeaders.push({
+      name,
       value: header.value
-    }));
+    });
+
+    if (selectedHeaders.length >= maxHeaders) {
+      break;
+    }
+  }
+
+  return selectedHeaders;
 }
 
 function normalizePageUrl(value: string): string {
@@ -69,4 +92,3 @@ export function isHeaderCaptureUsable(
 
   return normalizePageUrl(response.url) === normalizePageUrl(pageUrl);
 }
-

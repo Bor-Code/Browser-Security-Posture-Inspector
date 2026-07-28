@@ -73,6 +73,20 @@ describe("isHeaderCaptureUsable", () => {
     ).toBe(false);
   });
 
+  it("rejects future capture timestamps", () => {
+    const future = {
+      ...response,
+      capturedAt: "2026-07-28T17:01:00.000Z"
+    };
+
+    expect(
+      isHeaderCaptureUsable(
+        future,
+        response.url,
+        now
+      )
+    ).toBe(false);
+  });
   it("rejects invalid capture timestamps", () => {
     const invalid = {
       ...response,
@@ -88,3 +102,4 @@ describe("isHeaderCaptureUsable", () => {
     ).toBe(false);
   });
 });
+

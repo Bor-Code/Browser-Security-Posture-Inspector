@@ -19,6 +19,7 @@ This extension uses a small set of Chrome permissions to inspect observable page
 
 - Analysis runs locally in the browser.
 - Captured headers are filtered to security-relevant headers only.
+- Header capture keeps at most 20 security-relevant headers per tab.
 - Non-security headers such as cookies and server metadata are not retained by the capture filter.
 - Header captures are stored in session storage by tab id.
 - Tab-specific captures are removed when the tab is closed.
@@ -27,3 +28,4 @@ This extension uses a small set of Chrome permissions to inspect observable page
 ## Security Scope
 
 The extension does not exploit websites, bypass controls, or modify page behavior. Findings are indicators for manual review, not vulnerability verdicts.
+
