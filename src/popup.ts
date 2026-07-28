@@ -2,10 +2,11 @@
 import { calculatePostureScore } from "./scoring";
 import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
+import { auditResponseHeaders } from "./header-auditor";
 import {
-  auditResponseHeaders,
-  type ResponseHeader
-} from "./header-auditor";
+  isHeaderCaptureUsable,
+  type StoredHeaderResponse
+} from "./header-capture";
 
 type Severity = "high" | "medium" | "low" | "info";
 
@@ -24,11 +25,6 @@ interface AuditReport {
   scannedAt: string;
 }
 
-interface StoredHeaderResponse {
-  url: string;
-  headers: ResponseHeader[];
-  capturedAt: string;
-}
 
 function inspectPage(): AuditReport {
   const findings: Finding[] = [];
@@ -225,16 +221,6 @@ function renderReport(report: AuditReport): void {
   }
 }
 
-function normalizePageUrl(value: string): string {
-  try {
-    const url = new URL(value);
-    url.hash = "";
-    return url.toString();
-  } catch {
-    return value;
-  }
-}
-
 function createUnavailableHeaderFinding(): Finding {
   return {
     severity: "info",
@@ -253,20 +239,9 @@ async function loadHeaderFindings(
   const storedResponse =
     storedValues[storageKey] as StoredHeaderResponse | undefined;
 
-  if (
-    !storedResponse ||
-    !Array.isArray(storedResponse.headers)
-  ) {
+  if (!isHeaderCaptureUsable(storedResponse, pageUrl)) {
     return [createUnavailableHeaderFinding()];
   }
-
-  if (
-    normalizePageUrl(storedResponse.url) !==
-    normalizePageUrl(pageUrl)
-  ) {
-    return [createUnavailableHeaderFinding()];
-  }
-
   return auditResponseHeaders(
     storedResponse.url,
     storedResponse.headers
@@ -379,6 +354,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 

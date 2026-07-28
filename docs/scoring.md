@@ -32,3 +32,18 @@ A higher score means fewer observable findings were detected. The score is not a
 
 The current score only uses indicators observable from the active page DOM. Response security headers will be analyzed in a later phase.
 
+
+## Report Summary
+
+Exported reports include severity counts so reviewers can quickly see how many high, medium, low, and informational findings were observed.
+
+## Posture Bands
+
+| Score Range | Band | Meaning |
+| --- | --- | --- |
+| 85-100 | Good | Few observable findings were detected. |
+| 70-84 | Review | Some observable findings should be reviewed. |
+| 50-69 | Attention | Multiple observable findings should be prioritized. |
+| 0-49 | Critical Review | High-priority manual review is recommended. |
+
+Bands are review labels only. They are not vulnerability verdicts.

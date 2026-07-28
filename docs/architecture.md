@@ -23,3 +23,5 @@
 
 All current analysis is performed locally. Browsing data is not sent to an external server.
 
+
+

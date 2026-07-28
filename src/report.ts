@@ -1,4 +1,9 @@
-﻿export type AuditSeverity = "high" | "medium" | "low" | "info";
+﻿import {
+  getPostureBand,
+  type PostureBand
+} from "./posture-rating";
+
+export type AuditSeverity = "high" | "medium" | "low" | "info";
 
 export interface AuditFinding {
   severity: AuditSeverity;
@@ -15,9 +20,20 @@ export interface AuditReport {
   scannedAt: string;
 }
 
+export type SeveritySummary = Record<AuditSeverity, number>;
+
 interface ExportedAuditReport extends AuditReport {
   schemaVersion: 1;
+  findingSummary: SeveritySummary;
+  postureBand: PostureBand;
 }
+
+const severityOrder: readonly AuditSeverity[] = [
+  "high",
+  "medium",
+  "low",
+  "info"
+];
 
 function escapeMarkdown(value: string): string {
   return value
@@ -28,27 +44,64 @@ function escapeMarkdown(value: string): string {
     .replace(/([\\`*_{}[\]()#+\-.!|])/g, "\\$1");
 }
 
+export function summarizeFindingsBySeverity(
+  findings: readonly AuditFinding[]
+): SeveritySummary {
+  return findings.reduce<SeveritySummary>(
+    (summary, finding) => {
+      summary[finding.severity] += 1;
+      return summary;
+    },
+    {
+      high: 0,
+      medium: 0,
+      low: 0,
+      info: 0
+    }
+  );
+}
+
 export function toJsonReport(report: AuditReport): string {
   const exportedReport: ExportedAuditReport = {
     schemaVersion: 1,
-    ...report
+    ...report,
+    findingSummary: summarizeFindingsBySeverity(report.findings),
+    postureBand: getPostureBand(report.score)
   };
 
   return JSON.stringify(exportedReport, null, 2);
 }
 
 export function toMarkdownReport(report: AuditReport): string {
+  const summary = summarizeFindingsBySeverity(report.findings);
+  const postureBand = getPostureBand(report.score);
+
   const lines = [
     "# Browser Security Posture Report",
     "",
     `- URL: ${escapeMarkdown(report.url)}`,
     `- Page title: ${escapeMarkdown(report.title)}`,
     `- Posture score: ${report.score}/100`,
+    `- Posture band: ${escapeMarkdown(postureBand.label)}`,
     `- Scanned at: ${escapeMarkdown(report.scannedAt)}`,
+    "",
+    "## Finding Summary",
+    "",
+    "| Severity | Count |",
+    "| --- | ---: |"
+  ];
+
+  for (const severity of severityOrder) {
+    lines.push(
+      `| ${severity.toUpperCase()} | ${summary[severity]} |`
+    );
+  }
+
+  lines.push(
     "",
     "## Findings",
     ""
-  ];
+  );
 
   for (const finding of report.findings) {
     lines.push(
