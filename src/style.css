@@ -1,0 +1,124 @@
+﻿:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #e5e7eb;
+  background: #0b1220;
+}
+
+body {
+  width: 380px;
+  margin: 0;
+}
+
+main {
+  padding: 18px;
+}
+
+h1 {
+  margin: 0;
+  color: #60a5fa;
+  font-size: 20px;
+}
+
+.subtitle,
+#status,
+#page-url,
+.disclaimer {
+  color: #94a3b8;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.score-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #111827;
+}
+
+.score-card strong {
+  color: #60a5fa;
+  font-size: 28px;
+}
+
+#page-url {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.finding {
+  position: relative;
+  margin-top: 10px;
+  padding: 12px;
+  border-left: 4px solid #64748b;
+  border-radius: 6px;
+  background: #111827;
+}
+
+.finding-high {
+  border-left-color: #ef4444;
+}
+
+.finding-medium {
+  border-left-color: #f59e0b;
+}
+
+.finding-low {
+  border-left-color: #38bdf8;
+}
+
+.finding-info {
+  border-left-color: #22c55e;
+}
+
+.finding h2 {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.finding p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.severity {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.disclaimer {
+  margin-top: 16px;
+  font-size: 11px;
+}
+
+.report-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button.secondary {
+  background: #334155;
+  font-size: 12px;
+}
