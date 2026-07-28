@@ -13,6 +13,7 @@ A defensive Chrome extension that reviews observable security indicators on the 
 - Severity-based findings
 - Severity summary in exported reports
 - 0-100 posture score
+- Posture score band labels
 - JSON and Markdown report export
 - Local processing with no external backend
 
@@ -48,6 +49,7 @@ Manual Chrome validation and response security-header analysis are planned for t
 ## Security Scope
 
 This project is defensive. It does not exploit websites, bypass controls, or transmit collected browsing data.
+
 
 
 

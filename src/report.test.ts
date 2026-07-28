@@ -37,7 +37,7 @@ describe("audit report exporters", () => {
     });
   });
 
-  it("creates a versioned JSON report with a finding summary", () => {
+  it("creates a versioned JSON report with summary and posture band", () => {
     const result = JSON.parse(toJsonReport(report));
 
     expect(result.schemaVersion).toBe(1);
@@ -49,6 +49,7 @@ describe("audit report exporters", () => {
       low: 0,
       info: 0
     });
+    expect(result.postureBand.rating).toBe("attention");
   });
 
   it("creates a readable Markdown report", () => {
@@ -56,6 +57,7 @@ describe("audit report exporters", () => {
 
     expect(result).toContain("# Browser Security Posture Report");
     expect(result).toContain("Posture score: 60/100");
+    expect(result).toContain("Posture band: Attention");
     expect(result).toContain("## Finding Summary");
     expect(result).toContain("| HIGH | 1 |");
     expect(result).toContain("[HIGH] Insecure form submission");
