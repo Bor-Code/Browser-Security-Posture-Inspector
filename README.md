@@ -48,3 +48,4 @@ Manual Chrome validation and response security-header analysis are planned for t
 This project is defensive. It does not exploit websites, bypass controls, or transmit collected browsing data.
 
 
+
