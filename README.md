@@ -46,6 +46,7 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Demo Acceptance Criteria](docs/demo-acceptance-criteria.md)
 - [Release Checklist](docs/release-checklist.md)
 - [Pull Request Readiness](docs/pr-readiness.md)
+- [Final Demo Validation](docs/final-demo-validation.md)
 - [Manual Review Notes](docs/manual-review-notes.md)
 - [Privacy Notes](docs/privacy.md)
 - [Roadmap](docs/roadmap.md)
@@ -81,6 +82,7 @@ This project is defensive. It does not exploit websites, bypass controls, or tra
 ## Security Policy
 
 See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data handling notes.
+
 
 
 
