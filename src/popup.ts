@@ -1,4 +1,5 @@
 ﻿import "./style.css";
+import { summarizeSeverities } from "./severity-summary";
 
 import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
@@ -190,6 +191,35 @@ function setStatus(message: string): void {
   }
 }
 
+function buildSeverityOverview(findings: Finding[]): HTMLElement {
+  const summary = summarizeSeverities(findings);
+  const section = document.createElement("section");
+  section.className = "severity-overview";
+
+  const items: Array<[Finding["severity"], string, number]> = [
+    ["high", "High", summary.high],
+    ["medium", "Medium", summary.medium],
+    ["low", "Low", summary.low],
+    ["info", "Info", summary.info]
+  ];
+
+  for (const [severity, label, count] of items) {
+    const item = document.createElement("div");
+    item.className = `severity-overview-item severity-overview-${severity}`;
+
+    const value = document.createElement("strong");
+    value.textContent = String(count);
+
+    const text = document.createElement("span");
+    text.textContent = label;
+
+    item.append(value, text);
+    section.append(item);
+  }
+
+  return section;
+}
+
 function renderReport(report: AuditReport): void {
   if (!summaryElement || !scoreElement || !pageUrlElement || !findingsElement) {
     return;
@@ -198,6 +228,7 @@ function renderReport(report: AuditReport): void {
   scoreElement.textContent = String(report.score);
   pageUrlElement.textContent = report.url;
   findingsElement.replaceChildren();
+  findingsElement.append(buildSeverityOverview(report.findings));
 
   for (const finding of report.findings) {
     const card = document.createElement("article");
@@ -358,6 +389,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 

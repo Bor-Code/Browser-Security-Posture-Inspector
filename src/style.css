@@ -139,3 +139,65 @@ button.secondary {
   font-size: 12px;
   line-height: 1.4;
 }
+
+.severity-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 16px;
+}
+
+.severity-overview-item {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  padding: 12px 10px;
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.severity-overview-item strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.severity-overview-item span {
+  color: #b6c7e3;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.severity-overview-high {
+  border-color: rgba(248, 113, 113, 0.42);
+}
+
+.severity-overview-high strong {
+  color: #f87171;
+}
+
+.severity-overview-medium {
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.severity-overview-medium strong {
+  color: #fbbf24;
+}
+
+.severity-overview-low {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.severity-overview-low strong {
+  color: #38bdf8;
+}
+
+.severity-overview-info {
+  border-color: rgba(74, 222, 128, 0.42);
+}
+
+.severity-overview-info strong {
+  color: #4ade80;
+}
