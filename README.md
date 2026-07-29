@@ -95,3 +95,7 @@ See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data
 
 - [Final Pull Request Summary](docs/final-pr-summary.md)
 
+## Demo Runbook
+
+- [Local Demo Runbook](docs/local-demo-runbook.md)
+
