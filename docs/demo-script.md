@@ -24,6 +24,7 @@ Show that the extension can review observable browser security indicators, combi
 4. Point out the posture score, score band, review summary, and finding list.
 5. Export the JSON report.
 6. Export the Markdown report.
+7. Copy the summary for manual review notes.
 7. Open the local fixture server with `npm run fixtures`.
 8. Review the secure fixture.
 9. Review the review-required fixture.
@@ -50,4 +51,5 @@ The demo should show a complete local review workflow:
 - JSON report export
 - Markdown report export
 - documented report schema
+
 

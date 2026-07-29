@@ -19,6 +19,7 @@ Use this checklist to decide whether the project is ready for a short demo or pu
 - JSON report export works.
 - Markdown report export works.
 - Report filenames include hostname and timestamp.
+- Copy summary works for manual review notes.
 
 ## Report Quality
 
@@ -45,3 +46,4 @@ Use this checklist to decide whether the project is ready for a short demo or pu
 - No bypass guidance is included.
 - No external data transmission is introduced.
 - The posture score is described as a review priority indicator only.
+
