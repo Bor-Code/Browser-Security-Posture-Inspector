@@ -184,6 +184,7 @@ const exportMarkdownButton =
   document.querySelector<HTMLButtonElement>("#export-markdown");
 
 let latestReport: AuditReport | null = null;
+let activeSeverityFilter: Finding["severity"] | "all" = "all";
 
 function setStatus(message: string): void {
   if (statusElement) {
@@ -221,6 +222,43 @@ function getScoreTone(score: number): string {
   }
 
   return "critical";
+}
+
+function buildFindingFilters(findings: Finding[]): HTMLElement {
+  const section = document.createElement("section");
+  section.className = "finding-filters";
+
+  const filters: Array<[Finding["severity"] | "all", string]> = [
+    ["all", "All"],
+    ["high", "High"],
+    ["medium", "Medium"],
+    ["low", "Low"],
+    ["info", "Info"]
+  ];
+
+  for (const [filter, label] of filters) {
+    const count = filter === "all"
+      ? findings.length
+      : findings.filter((finding) => finding.severity === filter).length;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = filter === activeSeverityFilter
+      ? "finding-filter finding-filter-active"
+      : "finding-filter";
+    button.textContent = `${label} ${count}`;
+    button.addEventListener("click", () => {
+      activeSeverityFilter = filter;
+
+      if (latestReport) {
+        renderReport(latestReport);
+      }
+    });
+
+    section.append(button);
+  }
+
+  return section;
 }
 
 function buildSeverityOverview(findings: Finding[]): HTMLElement {
@@ -274,9 +312,17 @@ function renderReport(report: AuditReport): void {
   scorePriority.textContent = getScorePriorityLabel(report.score);
   scoreElement.insertAdjacentElement("afterend", scorePriority);
   findingsElement.replaceChildren();
-  findingsElement.append(buildSeverityOverview(report.findings));
 
-  for (const finding of report.findings) {
+  findingsElement.append(buildFindingFilters(report.findings));
+
+  const visibleFindings = activeSeverityFilter === "all"
+    ? report.findings
+    : report.findings.filter(
+      (finding) => finding.severity === activeSeverityFilter
+    );
+
+
+  for (const finding of visibleFindings) {
     const card = document.createElement("article");
     card.className = `finding finding-${finding.severity}`;
 
@@ -435,6 +481,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 
