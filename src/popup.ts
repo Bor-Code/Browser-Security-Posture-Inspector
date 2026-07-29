@@ -333,6 +333,46 @@ function getScoreTone(score: number): string {
   return "critical";
 }
 
+function buildScanMetadataPanel(report: AuditReport): HTMLElement {
+  const panel = document.createElement("section");
+  panel.className = "scan-metadata-panel";
+
+  let hostname = "page";
+  let protocol = "unknown";
+
+  try {
+    const url = new URL(report.url);
+    hostname = url.hostname || hostname;
+    protocol = url.protocol.replace(":", "").toUpperCase();
+  } catch {
+    hostname = "page";
+    protocol = "unknown";
+  }
+
+  const items = [
+    ["Domain", hostname],
+    ["Protocol", protocol],
+    ["Findings", String(report.findings.length)],
+    ["Scanned", new Date(report.scannedAt).toLocaleTimeString()]
+  ];
+
+  for (const [label, value] of items) {
+    const item = document.createElement("div");
+    item.className = "scan-metadata-item";
+
+    const labelElement = document.createElement("span");
+    labelElement.textContent = label;
+
+    const valueElement = document.createElement("strong");
+    valueElement.textContent = value;
+
+    item.append(labelElement, valueElement);
+    panel.append(item);
+  }
+
+  return panel;
+}
+
 function buildFindingFilters(findings: Finding[]): HTMLElement {
   const section = document.createElement("section");
   section.className = "finding-filters";
@@ -421,6 +461,7 @@ function renderReport(report: AuditReport): void {
   scorePriority.textContent = getScorePriorityLabel(report.score);
   scoreElement.insertAdjacentElement("afterend", scorePriority);
   findingsElement.replaceChildren();
+  findingsElement.append(buildScanMetadataPanel(report));
 
   findingsElement.append(buildFindingFilters(report.findings));
 
@@ -592,5 +633,6 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
 
 
