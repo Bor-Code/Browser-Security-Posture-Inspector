@@ -87,3 +87,7 @@ See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data
 
 - [Manual Chrome Validation Results](docs/manual-chrome-validation-results.md)
 
+## Internship Tracking
+
+- [Internship Task Summary](docs/internship-task-summary.md)
+
