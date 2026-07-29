@@ -43,6 +43,7 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Finding Catalog](docs/finding-catalog.md)
 - [Demo Script](docs/demo-script.md)
 - [Release Checklist](docs/release-checklist.md)
+- [Manual Review Notes](docs/manual-review-notes.md)
 
 ## Current Status
 
@@ -66,3 +67,7 @@ This project is defensive. It does not exploit websites, bypass controls, or tra
 - [Review Required JSON report](samples/reports/review-required-report.json)
 - [Review Required Markdown report](samples/reports/review-required-report.md)
 
+
+## Review Templates
+
+- [Manual review notes template](templates/manual-review-notes.md)
