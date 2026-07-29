@@ -13,7 +13,8 @@ Key fields:
 - `title`: Reviewed page title.
 - `score`: 0-100 posture score.
 - `findingSummary`: Count of findings by severity.
-- `postureBand`: Manual review priority band derived from the score.
+- postureBand: Manual review priority band derived from the score.
+- eviewSummary: Short human-readable summary derived from finding severity.
 - `findings`: Detailed observable findings.
 - `scannedAt`: ISO timestamp for the review.
 
@@ -36,5 +37,6 @@ or
 `browser-security-posture-{hostname}-{timestamp}.md`
 
 The hostname is sanitized before it is used in the file name.
+
 
 
