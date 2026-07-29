@@ -1,5 +1,6 @@
 ﻿import "./style.css";
-import { calculatePostureScore } from "./scoring";
+import { summarizeSeverities } from "./severity-summary";
+
 import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
 import { getPostureBand } from "./posture-rating";
@@ -163,7 +164,7 @@ function inspectPage(): AuditReport {
   return {
     url: window.location.href,
     title: document.title,
-    score: calculatePostureScore(findings),
+    score: Math.max(0, Math.min(100, 100 - findings.reduce((total, finding) => total + Math.max(0, finding.penalty), 0))),
     findings,
     scannedAt: new Date().toISOString()
   };
@@ -183,11 +184,110 @@ const exportMarkdownButton =
   document.querySelector<HTMLButtonElement>("#export-markdown");
 
 let latestReport: AuditReport | null = null;
+let activeSeverityFilter: Finding["severity"] | "all" = "all";
 
 function setStatus(message: string): void {
   if (statusElement) {
     statusElement.textContent = message;
   }
+}
+
+function getScorePriorityLabel(score: number): string {
+  if (score >= 90) {
+    return "Low review priority";
+  }
+
+  if (score >= 70) {
+    return "Moderate review priority";
+  }
+
+  if (score >= 40) {
+    return "High review priority";
+  }
+
+  return "Critical review priority";
+}
+
+function getScoreTone(score: number): string {
+  if (score >= 90) {
+    return "good";
+  }
+
+  if (score >= 70) {
+    return "watch";
+  }
+
+  if (score >= 40) {
+    return "attention";
+  }
+
+  return "critical";
+}
+
+function buildFindingFilters(findings: Finding[]): HTMLElement {
+  const section = document.createElement("section");
+  section.className = "finding-filters";
+
+  const filters: Array<[Finding["severity"] | "all", string]> = [
+    ["all", "All"],
+    ["high", "High"],
+    ["medium", "Medium"],
+    ["low", "Low"],
+    ["info", "Info"]
+  ];
+
+  for (const [filter, label] of filters) {
+    const count = filter === "all"
+      ? findings.length
+      : findings.filter((finding) => finding.severity === filter).length;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = filter === activeSeverityFilter
+      ? "finding-filter finding-filter-active"
+      : "finding-filter";
+    button.textContent = `${label} ${count}`;
+    button.addEventListener("click", () => {
+      activeSeverityFilter = filter;
+
+      if (latestReport) {
+        renderReport(latestReport);
+      }
+    });
+
+    section.append(button);
+  }
+
+  return section;
+}
+
+function buildSeverityOverview(findings: Finding[]): HTMLElement {
+  const summary = summarizeSeverities(findings);
+  const section = document.createElement("section");
+  section.className = "severity-overview";
+
+  const items: Array<[Finding["severity"], string, number]> = [
+    ["high", "High", summary.high],
+    ["medium", "Medium", summary.medium],
+    ["low", "Low", summary.low],
+    ["info", "Info", summary.info]
+  ];
+
+  for (const [severity, label, count] of items) {
+    const item = document.createElement("div");
+    item.className = `severity-overview-item severity-overview-${severity}`;
+
+    const value = document.createElement("strong");
+    value.textContent = String(count);
+
+    const text = document.createElement("span");
+    text.textContent = label;
+
+    item.append(value, text);
+    section.append(item);
+  }
+
+  return section;
 }
 
 function renderReport(report: AuditReport): void {
@@ -196,10 +296,33 @@ function renderReport(report: AuditReport): void {
   }
 
   scoreElement.textContent = String(report.score);
+  scoreElement.className = `score-donut score-donut-${getScoreTone(report.score)}`;
+  scoreElement.style.setProperty("--score-value", `${report.score}%`);
+  scoreElement.setAttribute(
+    "aria-label",
+    `Posture score ${report.score} out of 100. ${getScorePriorityLabel(report.score)}.`
+  );
   pageUrlElement.textContent = report.url;
+
+  const existingPriority = summaryElement.querySelector(".score-priority");
+  existingPriority?.remove();
+
+  const scorePriority = document.createElement("p");
+  scorePriority.className = `score-priority score-priority-${getScoreTone(report.score)}`;
+  scorePriority.textContent = getScorePriorityLabel(report.score);
+  scoreElement.insertAdjacentElement("afterend", scorePriority);
   findingsElement.replaceChildren();
 
-  for (const finding of report.findings) {
+  findingsElement.append(buildFindingFilters(report.findings));
+
+  const visibleFindings = activeSeverityFilter === "all"
+    ? report.findings
+    : report.findings.filter(
+      (finding) => finding.severity === activeSeverityFilter
+    );
+
+
+  for (const finding of visibleFindings) {
     const card = document.createElement("article");
     card.className = `finding finding-${finding.severity}`;
 
@@ -358,6 +481,10 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
+
+
+
 
 
 
