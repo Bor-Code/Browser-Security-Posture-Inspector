@@ -39,6 +39,7 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Scoring Model](docs/scoring.md)
 - [Extension Permissions](docs/permissions.md)
 - [Manual Validation Checklist](docs/manual-validation.md)
+- [Chrome Manual QA](docs/chrome-manual-qa.md)
 - [Report Format](docs/report-format.md)
 - [Finding Catalog](docs/finding-catalog.md)
 - [Demo Script](docs/demo-script.md)
@@ -79,6 +80,7 @@ This project is defensive. It does not exploit websites, bypass controls, or tra
 ## Security Policy
 
 See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data handling notes.
+
 
 
 
