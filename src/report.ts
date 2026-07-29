@@ -1,4 +1,6 @@
-﻿import {
+﻿export const AUDIT_REPORT_SCHEMA_VERSION = 1;
+
+import {
   getPostureBand,
   type PostureBand
 } from "./posture-rating";
@@ -23,7 +25,7 @@ export interface AuditReport {
 export type SeveritySummary = Record<AuditSeverity, number>;
 
 interface ExportedAuditReport extends AuditReport {
-  schemaVersion: 1;
+  schemaVersion: typeof AUDIT_REPORT_SCHEMA_VERSION;
   findingSummary: SeveritySummary;
   postureBand: PostureBand;
 }
@@ -63,7 +65,7 @@ export function summarizeFindingsBySeverity(
 
 export function toJsonReport(report: AuditReport): string {
   const exportedReport: ExportedAuditReport = {
-    schemaVersion: 1,
+    schemaVersion: AUDIT_REPORT_SCHEMA_VERSION,
     ...report,
     findingSummary: summarizeFindingsBySeverity(report.findings),
     postureBand: getPostureBand(report.score)
@@ -121,3 +123,4 @@ export function toMarkdownReport(report: AuditReport): string {
 
   return lines.join("\n");
 }
+

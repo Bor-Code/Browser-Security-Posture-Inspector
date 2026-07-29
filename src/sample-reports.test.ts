@@ -1,5 +1,6 @@
 ﻿import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { AUDIT_REPORT_SCHEMA_VERSION } from "./report";
 
 type Severity = "high" | "medium" | "low" | "info";
 
@@ -50,7 +51,7 @@ function summarizeFindings(
 }
 
 function expectValidSampleReport(report: SampleReport): void {
-  expect(report.schemaVersion).toBe(1);
+  expect(report.schemaVersion).toBe(AUDIT_REPORT_SCHEMA_VERSION);
   expect(report.url.length).toBeGreaterThan(0);
   expect(report.title.length).toBeGreaterThan(0);
   expect(report.score).toBeGreaterThanOrEqual(0);
@@ -98,8 +99,9 @@ describe("sample audit reports", () => {
       };
     }>("schemas/audit-report.schema.json");
 
-    expect(schema.properties.schemaVersion.const).toBe(1);
+    expect(schema.properties.schemaVersion.const).toBe(AUDIT_REPORT_SCHEMA_VERSION);
     expect(schema.properties.score.minimum).toBe(0);
     expect(schema.properties.score.maximum).toBe(100);
   });
 });
+
