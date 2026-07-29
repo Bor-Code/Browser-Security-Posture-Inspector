@@ -1,5 +1,5 @@
 ﻿import "./style.css";
-import { calculatePostureScore } from "./scoring";
+
 import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
 import { getPostureBand } from "./posture-rating";
@@ -163,7 +163,7 @@ function inspectPage(): AuditReport {
   return {
     url: window.location.href,
     title: document.title,
-    score: calculatePostureScore(findings),
+    score: Math.max(0, Math.min(100, 100 - findings.reduce((total, finding) => total + Math.max(0, finding.penalty), 0))),
     findings,
     scannedAt: new Date().toISOString()
   };
@@ -358,6 +358,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 
