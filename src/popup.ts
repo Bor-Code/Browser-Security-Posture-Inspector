@@ -2,6 +2,7 @@
 import { calculatePostureScore } from "./scoring";
 import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
+import { createReportFilename } from "./report-filename";
 import { auditResponseHeaders } from "./header-auditor";
 import {
   isHeaderCaptureUsable,
@@ -354,6 +355,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 

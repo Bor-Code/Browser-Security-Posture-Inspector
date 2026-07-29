@@ -24,3 +24,15 @@ Markdown reports are intended for human-readable notes, PR attachments, and manu
 ## Security Scope
 
 Reports are defensive review artifacts. They are not vulnerability verdicts and do not prove that a page is secure or insecure.
+
+## Report File Names
+
+Downloaded reports use a stable filename format:
+
+`browser-security-posture-{hostname}-{timestamp}.json`
+
+or
+
+`browser-security-posture-{hostname}-{timestamp}.md`
+
+The hostname is sanitized before it is used in the file name.
