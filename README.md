@@ -83,10 +83,7 @@ This project is defensive. It does not exploit websites, bypass controls, or tra
 
 See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data handling notes.
 
+## Manual Validation Tracking
 
-
-
-
-
-
+- [Manual Chrome Validation Results](docs/manual-chrome-validation-results.md)
 
