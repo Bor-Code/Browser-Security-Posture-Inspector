@@ -1,0 +1,40 @@
+﻿{
+  "schemaVersion": 1,
+  "url": "http://example.test/review-required.html",
+  "title": "Review Required Fixture",
+  "score": 35,
+  "findings": [
+    {
+      "severity": "high",
+      "title": "Page does not use HTTPS",
+      "detail": "The active page is not using HTTPS transport.",
+      "penalty": 35
+    },
+    {
+      "severity": "high",
+      "title": "Form submits over HTTP",
+      "detail": "A form may submit data over HTTP.",
+      "penalty": 25
+    },
+    {
+      "severity": "medium",
+      "title": "Content Security Policy missing",
+      "detail": "The response does not include a Content Security Policy header.",
+      "penalty": 15
+    }
+  ],
+  "scannedAt": "2026-07-29T09:05:00.000Z",
+  "findingSummary": {
+    "high": 2,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+  },
+  "postureBand": {
+    "rating": "critical",
+    "label": "Critical Review",
+    "minScore": 0,
+    "maxScore": 49,
+    "description": "High-priority manual review is recommended."
+  }
+}

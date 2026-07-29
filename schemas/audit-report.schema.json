@@ -1,0 +1,139 @@
+﻿{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://github.com/Bor-Code/Browser-Security-Posture-Inspector/schemas/audit-report.schema.json",
+    "title":  "Browser Security Posture Report",
+    "type":  "object",
+    "required":  [
+                     "schemaVersion",
+                     "url",
+                     "title",
+                     "score",
+                     "findings",
+                     "scannedAt"
+                 ],
+    "properties":  {
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "url":  {
+                                   "type":  "string"
+                               },
+                       "title":  {
+                                     "type":  "string"
+                                 },
+                       "score":  {
+                                     "type":  "integer",
+                                     "minimum":  0,
+                                     "maximum":  100
+                                 },
+                       "findingSummary":  {
+                                              "type":  "object",
+                                              "properties":  {
+                                                                 "high":  {
+                                                                              "type":  "integer",
+                                                                              "minimum":  0
+                                                                          },
+                                                                 "medium":  {
+                                                                                "type":  "integer",
+                                                                                "minimum":  0
+                                                                            },
+                                                                 "low":  {
+                                                                             "type":  "integer",
+                                                                             "minimum":  0
+                                                                         },
+                                                                 "info":  {
+                                                                              "type":  "integer",
+                                                                              "minimum":  0
+                                                                          }
+                                                             },
+                                              "required":  [
+                                                               "high",
+                                                               "medium",
+                                                               "low",
+                                                               "info"
+                                                           ],
+                                              "additionalProperties":  false
+                                          },
+                       "postureBand":  {
+                                           "type":  "object",
+                                           "properties":  {
+                                                              "rating":  {
+                                                                             "type":  "string",
+                                                                             "enum":  [
+                                                                                          "good",
+                                                                                          "review",
+                                                                                          "attention",
+                                                                                          "critical"
+                                                                                      ]
+                                                                         },
+                                                              "label":  {
+                                                                            "type":  "string"
+                                                                        },
+                                                              "minScore":  {
+                                                                               "type":  "integer",
+                                                                               "minimum":  0,
+                                                                               "maximum":  100
+                                                                           },
+                                                              "maxScore":  {
+                                                                               "type":  "integer",
+                                                                               "minimum":  0,
+                                                                               "maximum":  100
+                                                                           },
+                                                              "description":  {
+                                                                                  "type":  "string"
+                                                                              }
+                                                          },
+                                           "required":  [
+                                                            "rating",
+                                                            "label",
+                                                            "minScore",
+                                                            "maxScore",
+                                                            "description"
+                                                        ],
+                                           "additionalProperties":  false
+                                       },
+                       "findings":  {
+                                        "type":  "array",
+                                        "items":  {
+                                                      "type":  "object",
+                                                      "required":  [
+                                                                       "severity",
+                                                                       "title",
+                                                                       "detail",
+                                                                       "penalty"
+                                                                   ],
+                                                      "properties":  {
+                                                                         "severity":  {
+                                                                                          "type":  "string",
+                                                                                          "enum":  [
+                                                                                                       "high",
+                                                                                                       "medium",
+                                                                                                       "low",
+                                                                                                       "info"
+                                                                                                   ]
+                                                                                      },
+                                                                         "title":  {
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                         "detail":  {
+                                                                                        "type":  "string"
+                                                                                    },
+                                                                         "penalty":  {
+                                                                                         "type":  "integer",
+                                                                                         "minimum":  0
+                                                                                     }
+                                                                     },
+                                                      "additionalProperties":  false
+                                                  }
+                                    },
+                       "scannedAt":  {
+                                         "type":  "string",
+                                         "format":  "date-time"
+                                     },
+                       "reviewSummary":  {
+                                             "type":  "string"
+                                         }
+                   },
+    "additionalProperties":  true
+}

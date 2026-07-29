@@ -39,6 +39,17 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Scoring Model](docs/scoring.md)
 - [Extension Permissions](docs/permissions.md)
 - [Manual Validation Checklist](docs/manual-validation.md)
+- [Chrome Manual QA](docs/chrome-manual-qa.md)
+- [Report Format](docs/report-format.md)
+- [Finding Catalog](docs/finding-catalog.md)
+- [Demo Script](docs/demo-script.md)
+- [Demo Acceptance Criteria](docs/demo-acceptance-criteria.md)
+- [Release Checklist](docs/release-checklist.md)
+- [Pull Request Readiness](docs/pr-readiness.md)
+- [Manual Review Notes](docs/manual-review-notes.md)
+- [Privacy Notes](docs/privacy.md)
+- [Roadmap](docs/roadmap.md)
+- [Report Schema Changelog](docs/report-schema-changelog.md)
 
 ## Current Status
 
@@ -49,6 +60,28 @@ Manual Chrome validation and response security-header analysis are planned for t
 ## Security Scope
 
 This project is defensive. It does not exploit websites, bypass controls, or transmit collected browsing data.
+
+
+
+
+
+
+
+## Sample Reports
+
+- [Secure JSON report](samples/reports/secure-report.json)
+- [Review Required JSON report](samples/reports/review-required-report.json)
+- [Review Required Markdown report](samples/reports/review-required-report.md)
+
+
+## Review Templates
+
+- [Manual review notes template](templates/manual-review-notes.md)
+
+## Security Policy
+
+See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data handling notes.
+
 
 
 

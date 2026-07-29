@@ -1,5 +1,6 @@
 ﻿import { describe, expect, it } from "vitest";
 import {
+  AUDIT_REPORT_SCHEMA_VERSION,
   type AuditReport,
   summarizeFindingsBySeverity,
   toJsonReport,
@@ -40,7 +41,7 @@ describe("audit report exporters", () => {
   it("creates a versioned JSON report with summary and posture band", () => {
     const result = JSON.parse(toJsonReport(report));
 
-    expect(result.schemaVersion).toBe(1);
+    expect(result.schemaVersion).toBe(AUDIT_REPORT_SCHEMA_VERSION);
     expect(result.score).toBe(60);
     expect(result.findings).toHaveLength(2);
     expect(result.findingSummary).toEqual({
@@ -50,6 +51,7 @@ describe("audit report exporters", () => {
       info: 0
     });
     expect(result.postureBand.rating).toBe("attention");
+    expect(result.reviewSummary).toContain("High-priority manual review");
   });
 
   it("creates a readable Markdown report", () => {
@@ -58,6 +60,7 @@ describe("audit report exporters", () => {
     expect(result).toContain("# Browser Security Posture Report");
     expect(result).toContain("Posture score: 60/100");
     expect(result).toContain("Posture band: Attention");
+    expect(result).toMatch(/Review summary: High\\-priority manual review/);
     expect(result).toContain("## Finding Summary");
     expect(result).toContain("| HIGH | 1 |");
     expect(result).toContain("[HIGH] Insecure form submission");
@@ -75,3 +78,8 @@ describe("audit report exporters", () => {
     expect(result).toContain("&lt;script&gt;");
   });
 });
+
+
+
+
+

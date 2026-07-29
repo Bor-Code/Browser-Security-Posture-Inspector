@@ -1,7 +1,10 @@
-﻿import {
+﻿export const AUDIT_REPORT_SCHEMA_VERSION = 1;
+
+import {
   getPostureBand,
   type PostureBand
 } from "./posture-rating";
+import { createReportSummary } from "./report-summary";
 
 export type AuditSeverity = "high" | "medium" | "low" | "info";
 
@@ -23,9 +26,10 @@ export interface AuditReport {
 export type SeveritySummary = Record<AuditSeverity, number>;
 
 interface ExportedAuditReport extends AuditReport {
-  schemaVersion: 1;
+  schemaVersion: typeof AUDIT_REPORT_SCHEMA_VERSION;
   findingSummary: SeveritySummary;
   postureBand: PostureBand;
+  reviewSummary: string;
 }
 
 const severityOrder: readonly AuditSeverity[] = [
@@ -63,10 +67,11 @@ export function summarizeFindingsBySeverity(
 
 export function toJsonReport(report: AuditReport): string {
   const exportedReport: ExportedAuditReport = {
-    schemaVersion: 1,
+    schemaVersion: AUDIT_REPORT_SCHEMA_VERSION,
     ...report,
     findingSummary: summarizeFindingsBySeverity(report.findings),
-    postureBand: getPostureBand(report.score)
+    postureBand: getPostureBand(report.score),
+    reviewSummary: createReportSummary(report)
   };
 
   return JSON.stringify(exportedReport, null, 2);
@@ -75,6 +80,7 @@ export function toJsonReport(report: AuditReport): string {
 export function toMarkdownReport(report: AuditReport): string {
   const summary = summarizeFindingsBySeverity(report.findings);
   const postureBand = getPostureBand(report.score);
+  const reviewSummary = createReportSummary(report);
 
   const lines = [
     "# Browser Security Posture Report",
@@ -83,6 +89,7 @@ export function toMarkdownReport(report: AuditReport): string {
     `- Page title: ${escapeMarkdown(report.title)}`,
     `- Posture score: ${report.score}/100`,
     `- Posture band: ${escapeMarkdown(postureBand.label)}`,
+    `- Review summary: ${escapeMarkdown(reviewSummary)}`,
     `- Scanned at: ${escapeMarkdown(report.scannedAt)}`,
     "",
     "## Finding Summary",

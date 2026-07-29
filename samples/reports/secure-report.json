@@ -1,0 +1,28 @@
+﻿{
+  "schemaVersion": 1,
+  "url": "https://example.test/",
+  "title": "Secure Fixture",
+  "score": 100,
+  "findings": [
+    {
+      "severity": "info",
+      "title": "No observable findings",
+      "detail": "The current checks did not identify an issue.",
+      "penalty": 0
+    }
+  ],
+  "scannedAt": "2026-07-29T09:00:00.000Z",
+  "findingSummary": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 1
+  },
+  "postureBand": {
+    "rating": "good",
+    "label": "Good",
+    "minScore": 85,
+    "maxScore": 100,
+    "description": "Few observable findings were detected."
+  }
+}

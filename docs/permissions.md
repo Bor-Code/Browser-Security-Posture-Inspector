@@ -29,3 +29,7 @@ This extension uses a small set of Chrome permissions to inspect observable page
 
 The extension does not exploit websites, bypass controls, or modify page behavior. Findings are indicators for manual review, not vulnerability verdicts.
 
+
+## Manifest Permission Regression Test
+
+The repository includes a manifest test that checks the expected Manifest V3 permissions, host permissions, background service worker, and popup entrypoint. This helps catch accidental permission expansion during future changes.
