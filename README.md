@@ -45,6 +45,8 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Release Checklist](docs/release-checklist.md)
 - [Manual Review Notes](docs/manual-review-notes.md)
 - [Privacy Notes](docs/privacy.md)
+- [Roadmap](docs/roadmap.md)
+- [Report Schema Changelog](docs/report-schema-changelog.md)
 
 ## Current Status
 
@@ -76,3 +78,4 @@ This project is defensive. It does not exploit websites, bypass controls, or tra
 ## Security Policy
 
 See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data handling notes.
+
