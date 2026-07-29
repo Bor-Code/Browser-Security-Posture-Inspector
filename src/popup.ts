@@ -2,6 +2,7 @@
 import {
   addRecentScanEntry,
   createRecentScanEntry,
+  clearRecentScanEntries,
   type RecentScanEntry
 } from "./recent-scans";
 import { summarizeSeverities } from "./severity-summary";
@@ -232,6 +233,15 @@ function writeRecentScan(report: AuditReport): void {
   );
 }
 
+function clearRecentScanHistory(): void {
+  localStorage.setItem(
+    RECENT_SCAN_STORAGE_KEY,
+    JSON.stringify(clearRecentScanEntries())
+  );
+
+  renderRecentScanHistory();
+}
+
 function renderRecentScanHistory(): void {
   let panel = document.querySelector<HTMLElement>(".scan-history-panel");
 
@@ -244,9 +254,20 @@ function renderRecentScanHistory(): void {
   const entries = readRecentScans();
   panel.replaceChildren();
 
+  const header = document.createElement("div");
+  header.className = "scan-history-header";
+
   const heading = document.createElement("h2");
   heading.textContent = "Recent scans";
-  panel.append(heading);
+
+  const clearButton = document.createElement("button");
+  clearButton.type = "button";
+  clearButton.className = "scan-history-clear";
+  clearButton.textContent = "Clear";
+  clearButton.addEventListener("click", clearRecentScanHistory);
+
+  header.append(heading, clearButton);
+  panel.append(header);
 
   if (entries.length === 0) {
     const empty = document.createElement("p");
@@ -571,4 +592,5 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
 

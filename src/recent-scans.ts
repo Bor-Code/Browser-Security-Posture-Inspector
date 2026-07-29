@@ -39,3 +39,6 @@ export function addRecentScanEntry(
 ): RecentScanEntry[] {
   return [entry, ...entries].slice(0, limit);
 }
+export function clearRecentScanEntries(): RecentScanEntry[] {
+  return [];
+}

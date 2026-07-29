@@ -1,7 +1,8 @@
 ﻿import { describe, expect, it } from "vitest";
 import {
   addRecentScanEntry,
-  createRecentScanEntry
+  createRecentScanEntry,
+  clearRecentScanEntries
 } from "./recent-scans";
 import type { AuditReport } from "./report";
 
@@ -46,4 +47,9 @@ describe("recent scan history", () => {
     expect(result[0]).toEqual(next);
     expect(result.at(-1)?.hostname).toBe("old-3.test");
   });
+
+  it("clears recent scan entries", () => {
+    expect(clearRecentScanEntries()).toEqual([]);
+  });
 });
+
