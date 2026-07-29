@@ -21,7 +21,7 @@ Show that the extension can review observable browser security indicators, combi
 1. Open a normal HTTPS page.
 2. Open the extension popup.
 3. Run the active tab scan.
-4. Point out the posture score, score band, and finding list.
+4. Point out the posture score, score band, review summary, and finding list.
 5. Export the JSON report.
 6. Export the Markdown report.
 7. Open the local fixture server with `npm run fixtures`.
@@ -50,3 +50,4 @@ The demo should show a complete local review workflow:
 - JSON report export
 - Markdown report export
 - documented report schema
+

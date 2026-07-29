@@ -2,6 +2,8 @@
 import { calculatePostureScore } from "./scoring";
 import { mergeAuditFindings } from "./audit-merge";
 import { toJsonReport, toMarkdownReport } from "./report";
+import { getPostureBand } from "./posture-rating";
+import { createReportSummary } from "./report-summary";
 import { createReportFilename } from "./report-filename";
 import { auditResponseHeaders } from "./header-auditor";
 import {
@@ -355,6 +357,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 

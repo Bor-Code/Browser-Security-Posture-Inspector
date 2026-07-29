@@ -122,3 +122,20 @@ button.secondary {
   background: #334155;
   font-size: 12px;
 }
+
+.report-meta {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.report-meta-item {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #d7dee8;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: #27364a;
+  font-size: 12px;
+  line-height: 1.4;
+}
