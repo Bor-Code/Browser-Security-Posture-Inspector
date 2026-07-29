@@ -191,6 +191,38 @@ function setStatus(message: string): void {
   }
 }
 
+function getScorePriorityLabel(score: number): string {
+  if (score >= 90) {
+    return "Low review priority";
+  }
+
+  if (score >= 70) {
+    return "Moderate review priority";
+  }
+
+  if (score >= 40) {
+    return "High review priority";
+  }
+
+  return "Critical review priority";
+}
+
+function getScoreTone(score: number): string {
+  if (score >= 90) {
+    return "good";
+  }
+
+  if (score >= 70) {
+    return "watch";
+  }
+
+  if (score >= 40) {
+    return "attention";
+  }
+
+  return "critical";
+}
+
 function buildSeverityOverview(findings: Finding[]): HTMLElement {
   const summary = summarizeSeverities(findings);
   const section = document.createElement("section");
@@ -226,7 +258,21 @@ function renderReport(report: AuditReport): void {
   }
 
   scoreElement.textContent = String(report.score);
+  scoreElement.className = `score-donut score-donut-${getScoreTone(report.score)}`;
+  scoreElement.style.setProperty("--score-value", `${report.score}%`);
+  scoreElement.setAttribute(
+    "aria-label",
+    `Posture score ${report.score} out of 100. ${getScorePriorityLabel(report.score)}.`
+  );
   pageUrlElement.textContent = report.url;
+
+  const existingPriority = summaryElement.querySelector(".score-priority");
+  existingPriority?.remove();
+
+  const scorePriority = document.createElement("p");
+  scorePriority.className = `score-priority score-priority-${getScoreTone(report.score)}`;
+  scorePriority.textContent = getScorePriorityLabel(report.score);
+  scoreElement.insertAdjacentElement("afterend", scorePriority);
   findingsElement.replaceChildren();
   findingsElement.append(buildSeverityOverview(report.findings));
 
@@ -389,6 +435,7 @@ scanButton?.addEventListener("click", async () => {
     scanButton.disabled = false;
   }
 });
+
 
 
 

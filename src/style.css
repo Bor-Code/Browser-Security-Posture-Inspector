@@ -201,3 +201,71 @@ button.secondary {
 .severity-overview-info strong {
   color: #4ade80;
 }
+
+.score-donut {
+  --score-value: 0%;
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  background:
+    radial-gradient(circle at center, #0f172a 0 57%, transparent 58%),
+    conic-gradient(#60a5fa var(--score-value), rgba(148, 163, 184, 0.2) 0);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+}
+
+.score-donut-good {
+  background:
+    radial-gradient(circle at center, #0f172a 0 57%, transparent 58%),
+    conic-gradient(#4ade80 var(--score-value), rgba(148, 163, 184, 0.2) 0);
+}
+
+.score-donut-watch {
+  background:
+    radial-gradient(circle at center, #0f172a 0 57%, transparent 58%),
+    conic-gradient(#38bdf8 var(--score-value), rgba(148, 163, 184, 0.2) 0);
+}
+
+.score-donut-attention {
+  background:
+    radial-gradient(circle at center, #0f172a 0 57%, transparent 58%),
+    conic-gradient(#fbbf24 var(--score-value), rgba(148, 163, 184, 0.2) 0);
+}
+
+.score-donut-critical {
+  background:
+    radial-gradient(circle at center, #0f172a 0 57%, transparent 58%),
+    conic-gradient(#f87171 var(--score-value), rgba(148, 163, 184, 0.2) 0);
+}
+
+.score-priority {
+  margin: 8px 0 0;
+  color: #b6c7e3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.score-priority-good {
+  color: #86efac;
+}
+
+.score-priority-watch {
+  color: #7dd3fc;
+}
+
+.score-priority-attention {
+  color: #fcd34d;
+}
+
+.score-priority-critical {
+  color: #fca5a5;
+}
+
