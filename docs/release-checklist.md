@@ -5,7 +5,10 @@ This checklist is used before opening a pull request or preparing a demo.
 ## Code Checks
 
 - Run `npm test`.
-- Run `npm run build`.
+- Run 
+pm run build.
+- Run 
+pm run validate before final PR review.
 - Confirm the build creates `dist/background.js`.
 - Confirm test files are excluded from the production TypeScript build.
 - Confirm manifest permission tests pass.
@@ -34,4 +37,5 @@ This checklist is used before opening a pull request or preparing a demo.
 - Main is not pushed directly.
 - Push happens only when explicitly requested.
 - Pull request is opened only when explicitly requested.
+
 
