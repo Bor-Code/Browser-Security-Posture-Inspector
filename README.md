@@ -39,6 +39,7 @@ The score is not a vulnerability verdict. It only prioritizes observable finding
 - [Scoring Model](docs/scoring.md)
 - [Extension Permissions](docs/permissions.md)
 - [Manual Validation Checklist](docs/manual-validation.md)
+- [Report Format](docs/report-format.md)
 
 ## Current Status
 
@@ -55,3 +56,9 @@ This project is defensive. It does not exploit websites, bypass controls, or tra
 
 
 
+
+## Sample Reports
+
+- [Secure JSON report](samples/reports/secure-report.json)
+- [Review Required JSON report](samples/reports/review-required-report.json)
+- [Review Required Markdown report](samples/reports/review-required-report.md)
