@@ -1,4 +1,9 @@
 ﻿import "./style.css";
+import {
+  addRecentScanEntry,
+  createRecentScanEntry,
+  type RecentScanEntry
+} from "./recent-scans";
 import { summarizeSeverities } from "./severity-summary";
 
 import { mergeAuditFindings } from "./audit-merge";
@@ -184,7 +189,90 @@ const exportMarkdownButton =
   document.querySelector<HTMLButtonElement>("#export-markdown");
 
 let latestReport: AuditReport | null = null;
+
+const RECENT_SCAN_STORAGE_KEY = "browser-security-posture:recent-scans";
 let activeSeverityFilter: Finding["severity"] | "all" = "all";
+
+function readRecentScans(): RecentScanEntry[] {
+  try {
+    const value = localStorage.getItem(RECENT_SCAN_STORAGE_KEY);
+
+    if (!value) {
+      return [];
+    }
+
+    const parsed = JSON.parse(value);
+
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    return parsed.filter((entry): entry is RecentScanEntry =>
+      typeof entry?.url === "string" &&
+      typeof entry?.hostname === "string" &&
+      typeof entry?.title === "string" &&
+      typeof entry?.score === "number" &&
+      typeof entry?.findingCount === "number" &&
+      typeof entry?.scannedAt === "string"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function writeRecentScan(report: AuditReport): void {
+  const entries = addRecentScanEntry(
+    readRecentScans(),
+    createRecentScanEntry(report)
+  );
+
+  localStorage.setItem(
+    RECENT_SCAN_STORAGE_KEY,
+    JSON.stringify(entries)
+  );
+}
+
+function renderRecentScanHistory(): void {
+  let panel = document.querySelector<HTMLElement>(".scan-history-panel");
+
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.className = "scan-history-panel";
+    document.body.append(panel);
+  }
+
+  const entries = readRecentScans();
+  panel.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Recent scans";
+  panel.append(heading);
+
+  if (entries.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "scan-history-empty";
+    empty.textContent = "Run a scan to build local history.";
+    panel.append(empty);
+    return;
+  }
+
+  for (const entry of entries) {
+    const item = document.createElement("article");
+    item.className = "scan-history-item";
+
+    const title = document.createElement("strong");
+    title.textContent = entry.hostname;
+
+    const meta = document.createElement("span");
+    meta.textContent = `${entry.score}/100, ${entry.findingCount} finding(s)`;
+
+    const time = document.createElement("small");
+    time.textContent = new Date(entry.scannedAt).toLocaleTimeString();
+
+    item.append(title, meta, time);
+    panel.append(item);
+  }
+}
 
 function setStatus(message: string): void {
   if (statusElement) {
@@ -482,17 +570,5 @@ scanButton?.addEventListener("click", async () => {
   }
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+renderRecentScanHistory();
 
