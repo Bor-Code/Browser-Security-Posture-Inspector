@@ -36,6 +36,7 @@ interface AuditReport {
   scannedAt: string;
 }
 import { buildReviewActions } from "./review-actions";
+import { filterPriorityFindings } from "./priority-findings";
 
 function inspectPage(): AuditReport {
   const findings: Finding[] = [];
@@ -552,7 +553,7 @@ function renderReport(report: AuditReport): void {
   findingsElement.append(buildFindingFilters(report.findings));
 
   const filteredByPriority = showPriorityOnly
-    ? report.findings.filter(isPriorityFinding)
+    ? filterPriorityFindings(report.findings)
     : report.findings;
 
   const visibleFindings = activeSeverityFilter === "all"
@@ -723,6 +724,8 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
+
 
 
 
