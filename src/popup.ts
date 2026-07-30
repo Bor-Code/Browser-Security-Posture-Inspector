@@ -35,7 +35,7 @@ interface AuditReport {
   findings: Finding[];
   scannedAt: string;
 }
-
+import { buildReviewActions } from "./review-actions";
 
 function inspectPage(): AuditReport {
   const findings: Finding[] = [];
@@ -333,6 +333,38 @@ function getScoreTone(score: number): string {
   return "critical";
 }
 
+function buildReviewActionsPanel(findings: Finding[]): HTMLElement {
+  const panel = document.createElement("section");
+  panel.className = "review-actions-panel";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Recommended Review Actions";
+
+  const list = document.createElement("div");
+  list.className = "review-actions-list";
+
+  for (const action of buildReviewActions(findings)) {
+    const item = document.createElement("article");
+    item.className = `review-action review-action-${action.priority}`;
+
+    const priority = document.createElement("span");
+    priority.textContent = action.priority.toUpperCase();
+
+    const title = document.createElement("strong");
+    title.textContent = action.title;
+
+    const detail = document.createElement("p");
+    detail.textContent = action.detail;
+
+    item.append(priority, title, detail);
+    list.append(item);
+  }
+
+  panel.append(heading, list);
+
+  return panel;
+}
+
 function buildScanMetadataPanel(report: AuditReport): HTMLElement {
   const panel = document.createElement("section");
   panel.className = "scan-metadata-panel";
@@ -463,6 +495,7 @@ function renderReport(report: AuditReport): void {
   findingsElement.replaceChildren();
   findingsElement.append(buildScanMetadataPanel(report));
 
+  findingsElement.append(buildReviewActionsPanel(report.findings));
   findingsElement.append(buildFindingFilters(report.findings));
 
   const visibleFindings = activeSeverityFilter === "all"
@@ -633,6 +666,8 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
+
 
 
 
