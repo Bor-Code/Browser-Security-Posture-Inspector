@@ -529,3 +529,12 @@ button.secondary {
   color: #cbd5e1;
   font-size: 12px;
 }
+.scan-actions {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 10px;
+}
+
+.scan-actions button {
+  margin-top: 12px;
+}

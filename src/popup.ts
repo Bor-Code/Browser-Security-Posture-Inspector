@@ -37,6 +37,7 @@ interface AuditReport {
 }
 import { buildReviewActions } from "./review-actions";
 import { filterPriorityFindings } from "./priority-findings";
+import { createDemoReport } from "./demo-report";
 
 function inspectPage(): AuditReport {
   const findings: Finding[] = [];
@@ -178,6 +179,7 @@ function inspectPage(): AuditReport {
 }
 
 const scanButton = document.querySelector<HTMLButtonElement>("#scan-button");
+const demoScanButton = document.querySelector<HTMLButtonElement>("#demo-scan-button");
 const statusElement = document.querySelector<HTMLParagraphElement>("#status");
 const summaryElement = document.querySelector<HTMLElement>("#summary");
 const scoreElement = document.querySelector<HTMLElement>("#score");
@@ -662,6 +664,18 @@ exportJsonButton?.addEventListener("click", () => {
   );
 });
 
+demoScanButton?.addEventListener("click", () => {
+  activeSeverityFilter = "all";
+  showPriorityOnly = false;
+
+  const report = createDemoReport();
+
+  renderReport(report);
+  writeRecentScan(report);
+  renderRecentScanHistory();
+  setStatus("Demo scan loaded for local review.");
+});
+
 exportMarkdownButton?.addEventListener("click", () => {
   if (!latestReport) {
     setStatus("Run a scan before exporting.");
@@ -724,6 +738,7 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
 
 
 
