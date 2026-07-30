@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 
 interface ExtensionManifest {
@@ -6,12 +6,14 @@ interface ExtensionManifest {
   name: string;
   permissions?: string[];
   host_permissions?: string[];
+  icons?: Record<string, string>;
   background?: {
     service_worker?: string;
     type?: string;
   };
   action?: {
     default_popup?: string;
+    default_icon?: Record<string, string>;
   };
 }
 
@@ -68,5 +70,17 @@ describe("extension manifest", () => {
     const manifest = readManifest();
 
     expect(manifest.action?.default_popup).toBe("index.html");
+  });
+  it("defines extension and toolbar icons", () => {
+    const manifest = readManifest();
+    const expectedIcons = {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    };
+
+    expect(manifest.icons).toEqual(expectedIcons);
+    expect(manifest.action?.default_icon).toEqual(expectedIcons);
   });
 });
