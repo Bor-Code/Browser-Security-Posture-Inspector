@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   font-family: Inter, system-ui, sans-serif;
   color: #e5e7eb;
   background: #0b1220;
@@ -538,3 +538,303 @@ button.secondary {
 .scan-actions button {
   margin-top: 12px;
 }
+
+/* compact-rectangular-ui:start */
+
+:root {
+  font-size: 13px;
+}
+
+body {
+  width: 380px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+main {
+  padding: 12px;
+}
+
+h1 {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 4px 0 8px;
+  font-size: 11px;
+}
+
+button {
+  min-height: 34px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+#status {
+  margin: 8px 0 10px;
+  font-size: 11px;
+}
+
+.score-card {
+  gap: 10px;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.score-card > span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.score-card strong {
+  font-size: 22px;
+}
+
+/* Yuvarlak donut yerine dikdörtgen skor göstergesi. */
+.score-donut {
+  width: 62px;
+  height: 44px;
+  border: 1px solid #60a5fa;
+  border-radius: 4px;
+  background: #0f172a;
+  box-shadow: none;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.score-donut-good {
+  border-color: #4ade80;
+  background: #0f172a;
+  color: #4ade80;
+}
+
+.score-donut-watch {
+  border-color: #38bdf8;
+  background: #0f172a;
+  color: #38bdf8;
+}
+
+.score-donut-attention {
+  border-color: #fbbf24;
+  background: #0f172a;
+  color: #fbbf24;
+}
+
+.score-donut-critical {
+  border-color: #f87171;
+  background: #0f172a;
+  color: #f87171;
+}
+
+.score-priority {
+  margin: 4px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+
+#page-url {
+  margin: 10px 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.scan-metadata-panel {
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.scan-metadata-item {
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.scan-metadata-item span {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.scan-metadata-item strong {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.severity-overview {
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.severity-overview-item {
+  padding: 8px 6px;
+  border-radius: 4px;
+}
+
+.severity-overview-item strong {
+  margin-bottom: 3px;
+  font-size: 16px;
+}
+
+.severity-overview-item span {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.review-actions-panel {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.review-actions-panel h2 {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.review-actions-list {
+  gap: 6px;
+}
+
+.review-action {
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.review-action span {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.review-action strong {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.review-action p {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.priority-toggle-panel {
+  margin: 10px 0 6px;
+}
+
+.priority-toggle {
+  min-height: 34px;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.finding-filters {
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.finding-filter {
+  min-height: 30px;
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.finding {
+  margin-top: 6px;
+  padding: 9px;
+  border-radius: 4px;
+}
+
+.finding h2 {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.finding p {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.severity {
+  font-size: 9px;
+}
+
+#report-actions {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#report-actions button {
+  min-height: 34px;
+  padding: 7px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.empty-finding-state {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.empty-finding-state h2 {
+  font-size: 12px;
+}
+
+.empty-finding-state p {
+  font-size: 11px;
+}
+
+.scan-history-panel {
+  margin: 12px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.scan-history-header {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scan-history-panel h2 {
+  font-size: 12px;
+}
+
+.scan-history-clear {
+  min-height: 28px;
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.scan-history-item {
+  padding: 7px 0;
+}
+
+.scan-history-item strong {
+  font-size: 11px;
+}
+
+.scan-history-item span {
+  font-size: 10px;
+}
+
+.scan-history-item small {
+  font-size: 9px;
+}
+
+.disclaimer {
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* compact-rectangular-ui:end */
