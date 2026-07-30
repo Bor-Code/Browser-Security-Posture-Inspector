@@ -510,3 +510,22 @@ button.secondary {
 .scan-metadata-panel {
   margin: 12px 0;
 }
+.empty-finding-state {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px dashed rgba(148, 163, 184, 0.34);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.empty-finding-state h2 {
+  margin: 0 0 6px;
+  color: #f8fafc;
+  font-size: 14px;
+}
+
+.empty-finding-state p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+}

@@ -508,6 +508,21 @@ function buildSeverityOverview(findings: Finding[]): HTMLElement {
   return section;
 }
 
+function buildEmptyFindingState(): HTMLElement {
+  const card = document.createElement("article");
+  card.className = "empty-finding-state";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "No findings match this filter";
+
+  const detail = document.createElement("p");
+  detail.textContent = "Change the filter or run a new scan to review other findings."; 
+
+  card.append(heading, detail);
+
+  return card;
+}
+
 function renderReport(report: AuditReport): void {
   if (!summaryElement || !scoreElement || !pageUrlElement || !findingsElement) {
     return;
@@ -708,6 +723,7 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
 
 
 
