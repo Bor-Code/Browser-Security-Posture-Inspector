@@ -103,3 +103,7 @@ See [SECURITY.md](SECURITY.md) for defensive scope, reporting guidance, and data
 
 - [Final Validation Result](docs/final-validation-result.md)
 
+## Final Release Readiness
+
+- [Final Release Readiness](docs/final-release-readiness.md)
+
