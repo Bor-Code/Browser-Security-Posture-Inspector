@@ -10,7 +10,10 @@
       <h1>Security Posture Inspector</h1>
       <p class="subtitle">Defensive review of the active page</p>
 
-      <button id="scan-button" type="button">Scan active page</button>
+            <div class="scan-actions">
+        <button id="scan-button" type="button">Scan active page</button>
+        <button id="demo-scan-button" class="secondary" type="button">Demo scan</button>
+      </div>
       <p id="status" role="status">Ready to scan.</p>
 
       <section id="summary" hidden>
@@ -36,6 +39,7 @@
     <script type="module" src="/src/popup.ts"></script>
   </body>
 </html>
+
 
 
 

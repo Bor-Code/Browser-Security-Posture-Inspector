@@ -15,6 +15,7 @@
 | Render recommended review actions | Pending |
 | Use priority findings filter | Pending |
 | Show empty filter result state | Pending |
+| Run local demo scan mode | Pending |
 | Save recent scan history locally | Passed |
 | Clear recent scan history | Passed |
 | Export JSON report | Passed |
@@ -25,5 +26,6 @@
 Manual validation was performed with the unpacked Chrome extension build from the generated `dist` directory.
 
 The extension remained defensive and local-only during validation.
+
 
 
