@@ -193,6 +193,7 @@ let latestReport: AuditReport | null = null;
 
 const RECENT_SCAN_STORAGE_KEY = "browser-security-posture:recent-scans";
 let activeSeverityFilter: Finding["severity"] | "all" = "all";
+let showPriorityOnly = false;
 
 function readRecentScans(): RecentScanEntry[] {
   try {
@@ -405,6 +406,42 @@ function buildScanMetadataPanel(report: AuditReport): HTMLElement {
   return panel;
 }
 
+function isPriorityFinding(finding: Finding): boolean {
+  return finding.severity === "high" || finding.severity === "medium";
+}
+
+function buildPriorityToggle(findings: Finding[]): HTMLElement {
+  const section = document.createElement("section");
+  section.className = "priority-toggle-panel";
+
+  const priorityCount = findings.filter(isPriorityFinding).length;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = showPriorityOnly
+    ? "priority-toggle priority-toggle-active"
+    : "priority-toggle";
+  button.textContent = showPriorityOnly
+    ? `Showing priority findings ${priorityCount}`
+    : `Show priority only ${priorityCount}`;
+
+  button.addEventListener("click", () => {
+    showPriorityOnly = !showPriorityOnly;
+
+    if (showPriorityOnly) {
+      activeSeverityFilter = "all";
+    }
+
+    if (latestReport) {
+      renderReport(latestReport);
+    }
+  });
+
+  section.append(button);
+
+  return section;
+}
+
 function buildFindingFilters(findings: Finding[]): HTMLElement {
   const section = document.createElement("section");
   section.className = "finding-filters";
@@ -496,11 +533,16 @@ function renderReport(report: AuditReport): void {
   findingsElement.append(buildScanMetadataPanel(report));
 
   findingsElement.append(buildReviewActionsPanel(report.findings));
+  findingsElement.append(buildPriorityToggle(report.findings));
   findingsElement.append(buildFindingFilters(report.findings));
 
+  const filteredByPriority = showPriorityOnly
+    ? report.findings.filter(isPriorityFinding)
+    : report.findings;
+
   const visibleFindings = activeSeverityFilter === "all"
-    ? report.findings
-    : report.findings.filter(
+    ? filteredByPriority
+    : filteredByPriority.filter(
       (finding) => finding.severity === activeSeverityFilter
     );
 
@@ -666,6 +708,8 @@ scanButton?.addEventListener("click", async () => {
 });
 
 renderRecentScanHistory();
+
+
 
 
 
